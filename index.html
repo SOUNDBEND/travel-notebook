@@ -138,6 +138,8 @@ section{margin:44px 0}
 .stay dd{margin:0}
 .btn{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:6px 16px;border:3px solid var(--ink);border-radius:999px;background:var(--mizu);text-decoration:none;font-size:15px;box-shadow:0 3px 0 var(--ink);cursor:pointer}
 .btn:active{transform:translateY(3px);box-shadow:none}
+.btn.foodmap-btn{background:var(--yellow);margin-right:8px}
+.hero-food{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
 
 /* ---------- 清單 ---------- */
 .list-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
@@ -225,6 +227,9 @@ html.is-scrolling svg .a{animation-play-state:paused!important}
       <p class="sub" id="tripSub"></p>
       <span class="date-chip" id="tripDates"></span>
       <div class="cd" id="countdown" aria-live="polite"></div>
+      <div class="hero-food">
+        <a class="btn foodmap-btn" id="btnNearbyFood" href="https://script.google.com/macros/s/AKfycbyxnWfvgLQWt_sOu5l5CuJeaNoXwksXYCObI8KBBZXRZtPLQp5zek5EERhpC8TyJRtAdQ/exec?page=foodmap" target="_blank" rel="noopener">🍣 附近美食</a>
+      </div>
     </div>
   </section>
 
@@ -586,7 +591,7 @@ const INK = "#3E3A39", WHITE = "#FFFFFF";
 const C = { coral:"#F2A497", yellow:"#F6D27A", mizu:"#A8D3E6", green:"#B9DAA5", paper:"#FFFCF6" };
 const S = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"`;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&","<":"<",">":">",'"':"""}[c]));
 const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
 
 /* ---------- 插圖零件 ---------- */
@@ -1002,6 +1007,11 @@ function renderTrip(animate){
   tabsEl.scrollLeft = 0;
   }
 
+  // 收藏夾日本美食地圖入口（彎彎收藏夾 v19 ?page=foodmap，以當下 GPS 開啟）
+  const FOODMAP_URL = "https://script.google.com/macros/s/AKfycbyxnWfvgLQWt_sOu5l5CuJeaNoXwksXYCObI8KBBZXRZtPLQp5zek5EERhpC8TyJRtAdQ/exec?page=foodmap";
+  const btnFood = document.getElementById("btnNearbyFood");
+  if (btnFood) btnFood.href = FOODMAP_URL;
+
   document.getElementById("stays").innerHTML = trip.stays.length ? trip.stays.map(s=>`
     <article class="card stay">
       <div class="stay-top">${houseArt(s.color)}<div><h3>${esc(s.name)}</h3><p>${esc(s.city)}　${esc(s.nights)}</p></div></div>
@@ -1013,6 +1023,7 @@ function renderTrip(animate){
         <dt>備註</dt><dd>${esc(s.memo)}</dd>
       </dl>
       <a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.map)}" target="_blank" rel="noopener">在地圖上開啟</a>
+      <a class="btn foodmap-btn" href="${FOODMAP_URL}" target="_blank" rel="noopener">🍣 附近美食</a>
     </article>`).join("") : `<div class="cd-msg">行事曆尚無資料</div>`;
 
   document.querySelectorAll("[data-list]").forEach(renderList);
