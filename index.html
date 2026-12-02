@@ -591,7 +591,7 @@ const INK = "#3E3A39", WHITE = "#FFFFFF";
 const C = { coral:"#F2A497", yellow:"#F6D27A", mizu:"#A8D3E6", green:"#B9DAA5", paper:"#FFFCF6" };
 const S = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"`;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&","<":"<",">":">",'"':"""}[c]));
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"\x26amp;","<":"\x26lt;",">":"\x26gt;",'"':"\x26quot;"}[c]));
 const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
 
 /* ---------- 插圖零件 ---------- */
